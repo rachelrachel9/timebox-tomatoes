@@ -78,7 +78,7 @@
 var $=TT.$;
 /* Share copies the address this page is served from, so it works on any host.
    Opened as a local file, it falls back to the public GitHub Pages address. */
-var SHARE_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://rachelrachel9.github.io/tomatoes/";
+var SHARE_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://rachelrachel9.github.io/timebox-tomatoes/";
 $("fbbtn").addEventListener("click",function(){var o=document.createElement("div");o.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(59,42,38,.25);z-index:99";var c=document.createElement("div");c.style.cssText="background:#dde4ea;color:#3b2a26;border-radius:14px;padding:22px 34px;box-shadow:0 12px 30px rgba(120,60,30,.3);font-family:inherit;font-weight:800;font-size:22px;text-align:center";c.textContent="Text me!";o.appendChild(c);var t;function x(){clearTimeout(t);if(o.parentNode)o.parentNode.removeChild(o);document.removeEventListener("keydown",k)}function k(e){if(e.key==="Escape")x()}o.addEventListener("click",x);document.addEventListener("keydown",k);document.body.appendChild(o);t=setTimeout(x,3500)});
 $("sharebtn").addEventListener("click",function(){
   var b=$("sharebtn");function done(ok){var o=b.textContent;b.textContent=ok?"Link copied!":"Copy failed";setTimeout(function(){b.textContent="Share with a friend"},1800)}
