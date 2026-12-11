@@ -2,7 +2,7 @@
 
 A fun, online Pomodoro-style timer. Pick a tomato off the vine, focus for 25 minutes while it ripens, drop it in the bag, take a short break, and repeat until the vine is picked.
 
-**Try it live:** https://rachelrachel9.github.io/tomatoes/
+**Try it live:**[ https://rachelrachel9.github.io/tomatoes/](https://rachelrachel9.github.io/timebox-tomatoes/)
 
 ## How it works
 
