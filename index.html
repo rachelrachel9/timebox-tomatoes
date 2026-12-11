@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timebox Tomatoes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/img/icon-red.png" id="tabicon">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="description" content="A fun, online Pomodoro-style timer. Pick a tomato and focus while it ripens, then bag it and take a break.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Timebox Tomatoes">
+<meta property="og:description" content="A fun, online Pomodoro-style timer. Pick a tomato and focus while it ripens, then bag it and take a break.">
+<meta property="og:url" content="https://rachelrachel9.github.io/tomatoes/">
+<meta property="og:image" content="https://rachelrachel9.github.io/tomatoes/assets/img/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timebox Tomatoes: a smiling red tomato next to the title">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button type="button" class="railzone" aria-label="Show menu"></button>
+<nav class="rail" aria-label="Main menu"><img class="logo" src="assets/img/logo.webp" alt="Timebox Tomatoes"><button type="button" data-act="steps"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg><span class="lbl">How it works</span></button><button type="button" data-act="demo" id="railDemo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4l9 8-9 8V4zM15 4l5 8-5 8"/></svg><span class="lbl">Try it fast</span></button><button type="button" data-act="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="lbl">Settings</span></button><button type="button" data-act="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="lbl">Share</span></button><button type="button" data-act="about"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="lbl">Good to know</span></button><div class="grow"><button type="button" data-act="focus" id="railFocus"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Focus view</span></button></div></nav>
+<section class="drawer" id="dr-steps" aria-label="How it works"><button type="button" class="dclose" aria-label="Close">&times;</button><h2>How it works</h2><details class="steps" open><summary>How it works</summary><div class="sb"><div class="step"><div class="n">1</div><div><b>Choose qty of tomatoes</b><span>Number of focus sessions<br class="bw"> (max 6).</span></div></div><div class="step"><div class="n">2</div><div><b>Pick one and let it ripen</b><span><i id="sfocus">25</i> minutes of focus (adjust in Settings if you&#39;d like).</span></div></div><div class="step"><div class="n">3</div><div><b>Bag it, then take a break</b><span><i id="sshort">5</i> minutes (adjust in Settings if you&#39;d like). Then pick the next one.</span></div></div><div class="step"><div class="n">4</div><div><b>Repeat</b><span>Keep going until you have bagged them all.</span></div></div><div class="step"><div class="n">5</div><div><b>Take a longer break</b><span>15+ minutes. Step away.</span></div></div><div class="step"><div class="n">6</div><div><b>Start a fresh vine</b><span>Buon appetito!</span></div></div></div></details></section>
+<section class="drawer" id="dr-settings" aria-label="Settings"><button type="button" class="dclose" aria-label="Close">&times;</button><h2>Settings</h2><div class="setnote" id="setnote">
+    <p class="srow"><span>Focus time:</span> <select id="focussel"><option>15</option><option selected>25</option><option>35</option><option>45</option></select> min</p>
+    <p class="srow"><span>Break time:</span> <select id="breaksel"><option selected>5</option><option>10</option></select> min</p>
+    <p class="srow"><span>Sound:</span> <label><input type="checkbox" id="snd" checked aria-label="Sound on"></label> <span class="gapl">Chime:</span> <select id="chime"><option value="bell">Bell</option><option value="marimba">Marimba</option><option value="ding">Kitchen ding</option><option value="boing">Boing</option></select></p>
+    <p class="hint">Leave Sound on to hear a chime when a session ends.</p>
+      </div><div class="notifrow"><b class="t">Notifications</b>
+<p>Optional. Your browser pops up a note, even if you&#39;re in another tab.</p>
+<p><span id="notif"></span> <button class="link" id="notiftest" style="display:none">Send a test</button></p>
+<label class="chk"><input type="checkbox" id="alerts" checked> When a tomato or break ends</label>
+<label class="chk"><input type="checkbox" id="warn2" checked> Two minutes before a tomato is ripe</label>
+</div></section>
+<section class="drawer" id="dr-share" aria-label="Share and feedback"><button type="button" class="dclose" aria-label="Close">&times;</button><h2>Share</h2><div class="it"><b class="t">Share it</b><span class="d">Know someone who could use a nudge? Send them this timer.</span><div class="sharerow"><button class="pill" id="sharebtn" type="button">Share with a friend</button></div></div><div class="it"><b class="t">Feedback</b><span class="d">Tell me what worked and what didn't.</span><div class="sharerow"><button class="pill" id="fbbtn" type="button">Send feedback</button></div></div></section>
+<section class="drawer" id="dr-about" aria-label="Good to know"><button type="button" class="dclose" aria-label="Close">&times;</button><h2>Good to know</h2><div class="it"><b class="t">Finished early?</b><span class="d">Stay locked in anyway: do another small task, or start on the next one.</span></div><div class="it"><b class="t">Nothing is saved</b><span class="d" id="savenote">Keep this tab open. Refreshing or closing it clears your vine and your bag.</span></div><div class="it"><b class="t">On your phone</b><span class="d">The timer works on phones too. Most phone browsers won&#39;t pop up alerts, so leave Sound on.</span></div><div class="it"><b class="t">Credits</b><span class="d">Inspired by the <a href="https://en.wikipedia.org/wiki/Pomodoro_Technique" target="_blank" rel="noopener noreferrer">Pomodoro Technique</a>.</span><span class="d">No tomatoes were squashed in the making of this timer.</span></div></section>
+
+<div class="app">
+  <div class="top"><h1>Timebox Tomatoes</h1><button class="pill" id="notesbtn" type="button">Focus view</button><button class="pill" id="demo" title="Shows a slider to drag through the 25 minutes">Try it fast</button></div>
+
+  <div class="main">
+    
+    <div class="stagewrap" id="wrap">
+    <button type="button" class="reset" id="newday" aria-label="Clear the bag and start the vine over" data-tip="Clear the bag and start the vine over"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <div class="stage" id="stage" aria-label="Tomato vine, focus tomato and produce bag">
+      <img class="vine" id="vine" src="assets/img/vine.webp" alt="">
+            <div class="bagbox" id="bagbox"><div class="bagtoms" id="bagtoms"></div><div class="bag"></div></div>
+      <div class="readout" id="clock" role="timer">25:00</div>
+      <div class="readout" id="label">Ready when you are</div>
+      <div class="readout" id="chip"></div>
+      <div id="sr" class="sr-only" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+<div class="session"><div class="fieldscol"><div class="ftitle">Optional</div>
+        <div><div class="lrow"><label class="f" for="now">Working on</label><button type="button" class="qm" aria-label="About Working on" data-tip="Retype this any time, even mid-tomato. Leave Up next empty to keep going on the same thing.">?</button></div><input type="text" id="now" placeholder="e.g. budget review" maxlength="60" autocomplete="off"></div>
+        <div><div class="lrow"><label class="f" for="next">Up next</label><button type="button" class="qm" aria-label="About Up next" data-tip="After each break, this slides into Working on.">?</button></div><input type="text" id="next" placeholder="e.g. reply to emails" maxlength="60" autocomplete="off"></div>
+      </div></div>
+
+    <div class="panel">
+
+  <div class="card row harvest">
+    <div class="stepper">
+      <b>Total on this vine</b>
+      <span class="row" style="gap:8px">
+        <button id="gm" aria-label="Fewer tomatoes">&minus;</button>
+        <span class="n" id="gn">4</span>
+        <button id="gp" aria-label="More tomatoes">+</button>
+      </span>
+    </div>
+  </div>
+    
+    <div class="actions"><button class="go" id="main">Pick your first tomato</button><div style="text-align:center;margin-top:4px"><button class="link" id="abandon" style="visibility:hidden">Abandon this tomato (back on the vine)</button></div></div>
+    
+    
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="card" id="scrub" style="display:none"><label class="f" for="scrubber">Try it fast: drag through time</label><input type="range" id="scrubber" min="0" max="1000" value="0" style="width:100%;accent-color:var(--accent)"></div>
+    
+    
+  </div>
+
+  
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/notify.js"></script>
+<script src="js/tomato.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/vine.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/main.js"></script>
+<script src="js/panels.js"></script>
+</body>
+</html>
